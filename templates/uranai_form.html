@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>今日の運勢占い</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+    <div class="container">
+    <h1>今日の運勢占い</h1>
+
+    <p>名前と誕生日を入力して、今日の運勢を占いましょう。</p>
+
+    <form action="/uranai/play" method="post">
+        <p>
+            <label for="name">名前：</label>
+            <input type="text" id="name" name="name">
+        </p>
+
+        <p>
+            <label for="birthday">誕生日：</label>
+            <input type="date" id="birthday" name="birthday">
+        </p>
+
+        <button type="submit">占う</button>
+    </form>
+
+    <p><a href="/">トップページに戻る</a></p>
+</body>
+</div>
+</html>

@@ -1,0 +1,82 @@
+
+/* ページ全体 */
+body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+}
+
+/* メインのカード */
+.container {
+    background-color: white;
+    width: 90%;
+    max-width: 450px;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+/* 見出し */
+h1 {
+    color: #7554a5;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #e09b36;
+    font-size: 36px;
+    margin: 20px 0;
+}
+
+h3 {
+    color: #555;
+    line-height: 1.7;
+}
+
+/* 入力欄 */
+input[type="text"],
+input[type="date"] {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* ボタン */
+button {
+    background-color: #8e6bc0;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #70509e;
+}
+
+/* リンク */
+a {
+    color: #7554a5;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+p {
+    line-height: 1.7;
+}
