@@ -82,6 +82,10 @@ def janken_play():
                            is_win=is_win)
 
 
+# 4. 占いアプリの入力画面
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
 if __name__ == '__main__':
     # portは適宜書き換えてください
     app.run(host="0.0.0.0", port=8888, debug=True)
