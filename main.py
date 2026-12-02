@@ -1,5 +1,6 @@
 from flask import Flask, request, render_template
 import random # ランダムデータ作成のためのライブラリ
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -86,6 +87,63 @@ def janken_play():
 @app.route('/uranai')
 def uranai():
     return render_template('uranai_form.html')
+
+
+# 5. 占い結果の計算と表示
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+
+    # フォームから名前と誕生日を取得
+    name = request.form.get("name")
+    birthday_str = request.form.get("birthday")
+
+    # 入力不備がある場合
+    if not name or not name.strip() or not birthday_str:
+        rank = 1
+        result_message = "入力不備で占えませんでした"
+
+    else:
+        try:
+            # 今日の日付をYYYYMMDDの整数に変換
+            today_int = int(datetime.now().strftime("%Y%m%d"))
+
+            # 誕生日をYYYYMMDDの整数に変換
+            birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")
+            birth_int = int(birth_date.strftime("%Y%m%d"))
+
+            # 今日の日付と誕生日の差を計算
+            diff = abs(today_int - birth_int)
+
+            # 順位を計算
+            results_table = [5, 1, 3, 2, 4]
+            index = (diff * len(name)) % 5
+            rank = results_table[index]
+
+            # 順位ごとのメッセージ
+            messages = {
+                1: "今日は最高の運勢！新しいことに挑戦してみよう！",
+                2: "今日は良いことがありそう。積極的に行動しよう！",
+                3: "落ち着いて過ごすと良い一日になりそう。",
+                4: "焦らず自分のペースで進めていこう。",
+                5: "今日は慎重に行動すると良さそう。"
+            }
+
+            result_message = messages[rank]
+
+        except ValueError:
+            rank = 1
+            result_message = "入力不備で占えませんでした"
+
+    # 占い結果画面を表示
+    return render_template(
+        "uranai_play.html",
+        name=name,
+        birthday=birthday_str,
+        rank=rank,
+        result_message=result_message
+    )
+
+
 if __name__ == '__main__':
     # portは適宜書き換えてください
     app.run(host="0.0.0.0", port=8888, debug=True)
