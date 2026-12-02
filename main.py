@@ -18,7 +18,6 @@ def janken():
 
 # 3. じゃんけんデータ送信先とじゃんけん結果表示画面
 @app.route('/janken/play', methods=["POST"])
-@app.route('/janken/play', methods=["POST"])
 def janken_play():
 
     # <input type="text" id="your_name" name="name">
@@ -30,27 +29,45 @@ def janken_play():
     # <input type="radio" id="hand_scissor" value="scissor" name="hand">
     # <input type="radio" id="hand_paper" value="paper" name="hand">
     hand = request.form.get("hand", None)
+    is_settai = request.form.get("is_settai")
 
     # リストの中からランダムに選ぶ
     cpu = random.choice(["rock", "scissor", "paper"])
+    # 接待モードの場合、CPUは必ず負ける手を出す
+    if is_settai == "on":
+        if hand == "rock":
+            cpu = "scissor"
+        elif hand == "scissor":
+            cpu = "paper"
+        elif hand == "paper":
+            cpu = "rock"
+        else:
+            cpu = random.choice(["rock", "scissor", "paper"])
+    else:
+        # 通常モードの場合はランダムに選ぶ
+        cpu = random.choice(["rock", "scissor", "paper"])
 
     # じゃんけん処理
     if hand == cpu:
         result_message = "あいこ"
+        is_win = False
     else:
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         else:
@@ -61,7 +78,8 @@ def janken_play():
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
+                           cpu=cpu,
+                           is_win=is_win)
 
 
 if __name__ == '__main__':
